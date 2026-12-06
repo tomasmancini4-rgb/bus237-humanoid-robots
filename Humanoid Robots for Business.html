@@ -1,0 +1,465 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Humanoid Robots for Business</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Humanoid Robots: A Briefing for Business Managers. BUS 237 group website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a technical briefing / spec-sheet. Sticky section nav, single reading column with wide data panels. */
+:root{
+  --bg:#f3f5f7;
+  --surface:#ffffff;
+  --ink:#141a21;
+  --muted:#56606c;
+  --line:#d5dbe2;
+  --accent:#1f5fd6;      /* engineering blue */
+  --accent-soft:#e3ecfb;
+  --signal:#d9822b;      /* caution / limitation */
+  --signal-soft:#fbeedd;
+  --good:#2f8a5b;
+  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --measure:66ch;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1318; --surface:#171d24; --ink:#e7ecf1; --muted:#9aa5b2; --line:#2a333d;
+    --accent:#6fa0ff; --accent-soft:#1a2a45; --signal:#f0a35a; --signal-soft:#3a2a17; --good:#5cc28d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1318; --surface:#171d24; --ink:#e7ecf1; --muted:#9aa5b2; --line:#2a333d;
+  --accent:#6fa0ff; --accent-soft:#1a2a45; --signal:#f0a35a; --signal-soft:#3a2a17; --good:#5cc28d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.65}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Hero */
+.hero{background:var(--surface);border-bottom:1px solid var(--line);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero .wrap{padding-block:3.5rem 2.75rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.5rem;align-items:end}
+.eyebrow{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.3rem,5.5vw,3.9rem);line-height:1.02;letter-spacing:-.02em;margin:.6rem 0 1rem;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0}
+.meta{border:1px solid var(--line);border-radius:6px;font-family:var(--font-mono);font-size:.85rem}
+.meta div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .9rem;border-bottom:1px solid var(--line)}
+.meta div:last-child{border-bottom:0}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;text-align:right}
+.fill{background:var(--signal-soft);color:var(--ink);padding:0 .3em;border-radius:3px}
+
+/* Nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.toc ul{list-style:none;margin:0;padding:0;display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
+nav.toc a{display:block;white-space:nowrap;padding:.85rem .7rem;font-size:.9rem;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav.toc a:hover,nav.toc a.on{color:var(--ink);border-bottom-color:var(--accent)}
+nav.toc .n{font-family:var(--font-mono);color:var(--accent);margin-right:.35rem}
+
+/* Sections */
+section{padding-block:3.5rem;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1rem;align-items:baseline;margin-bottom:1.75rem}
+.sec-num{font-family:var(--font-mono);color:var(--accent);font-size:.95rem}
+h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3{font-family:var(--font-display);font-weight:700;font-size:1.2rem;margin:0 0 .5rem;text-wrap:balance}
+p{margin:0 0 1rem;max-width:var(--measure)}
+.prose{max-width:var(--measure)}
+.cite{color:var(--muted);font-size:.88em;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem}
+.label{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem}
+
+/* Anatomy diagram */
+.anatomy svg{width:100%;height:auto;display:block}
+.anatomy .body-part{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.anatomy .battery{fill:var(--signal-soft);stroke:var(--signal);stroke-width:2}
+.anatomy .lead{stroke:var(--muted);stroke-width:1;fill:none}
+.anatomy .dot{fill:var(--ink)}
+.anatomy text{fill:var(--ink);font-family:var(--font-mono);font-size:12px}
+.anatomy text.sub{fill:var(--muted);font-size:11px}
+
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.method{border-top:3px solid var(--accent);background:var(--surface);padding:1.1rem 1.2rem;border-radius:0 0 6px 6px}
+.method p{font-size:.95rem;margin:0;color:var(--muted)}
+
+/* Cost charts */
+.bars{display:grid;gap:.9rem}
+.bar-row{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.75rem;align-items:center;font-variant-numeric:tabular-nums}
+.bar-row .k{font-family:var(--font-mono);font-size:.85rem;color:var(--muted)}
+.track{background:var(--bg);border-radius:3px;height:2.1rem;position:relative}
+.bar{height:100%;border-radius:3px;background:var(--accent);display:flex;align-items:center;padding-left:.6rem;color:var(--surface);font-family:var(--font-mono);font-size:.85rem;font-weight:500;white-space:nowrap}
+.bar.alt{background:var(--signal)}
+.bar.out{background:transparent}
+.chart-note{font-size:.85rem;color:var(--muted);margin:.9rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-block:2rem}
+.stat{border-left:2px solid var(--line);padding-left:1rem}
+.stat b{display:block;font-family:var(--font-display);font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.9rem;color:var(--muted)}
+
+.limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+.limit{background:var(--signal-soft);border-radius:6px;padding:1rem 1.1rem}
+.limit h3{font-size:1.05rem}
+.limit p{font-size:.93rem;margin:0}
+
+/* Deployments */
+.deploys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.deploy{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.3rem;display:flex;flex-direction:column;gap:.6rem}
+.deploy header{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.deploy h3{margin:0}
+.pill{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .55rem;border-radius:99px;white-space:nowrap}
+.pill.pilot{background:var(--signal-soft);color:var(--signal)}
+.pill.prod{background:var(--accent-soft);color:var(--accent)}
+.pill.plan{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.deploy .where{font-family:var(--font-mono);font-size:.82rem;color:var(--muted);margin:0}
+.deploy p{font-size:.95rem;margin:0}
+.figs{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.figs span{font-size:.85rem;color:var(--muted)}
+.figs b{color:var(--ink);font-weight:600}
+.callout{margin-top:1.5rem;padding:1.1rem 1.3rem;border-left:3px solid var(--signal);background:var(--surface);border-radius:0 6px 6px 0}
+.callout p{margin:0}
+
+/* Barriers */
+.barriers{counter-reset:b;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.25rem 2rem;padding:0;list-style:none}
+.barriers li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem 1rem 3.2rem;position:relative}
+.barriers li::before{counter-increment:b;content:counter(b);position:absolute;left:1rem;top:.95rem;font-family:var(--font-mono);font-weight:500;color:var(--signal);font-size:1.1rem}
+.barriers strong{display:block;font-family:var(--font-display);margin-bottom:.2rem}
+.barriers span{font-size:.93rem;color:var(--muted)}
+.funnel{display:grid;gap:.5rem;font-variant-numeric:tabular-nums}
+.funnel div{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.7rem 1rem;border-radius:4px;background:var(--accent-soft);color:var(--ink)}
+.funnel div:nth-child(2){margin-inline:12%;}
+.funnel div:nth-child(3){margin-inline:28%;background:var(--accent);color:var(--surface)}
+.funnel b{font-family:var(--font-display);font-size:1.2rem}
+.funnel small{font-size:.85rem}
+
+/* Recommendations */
+.recs{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;gap:.75rem;max-width:var(--measure)}
+.recs li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.6rem;align-items:start}
+.recs li::before{content:"";width:1.1rem;height:1.1rem;margin-top:.3rem;border:2px solid var(--good);border-radius:3px;background:linear-gradient(var(--good),var(--good)) center/0.45rem 0.45rem no-repeat}
+
+/* Resources & refs */
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.links a{display:block;padding:.9rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink)}
+.links a:hover{border-color:var(--accent)}
+.links a b{display:block;font-weight:600}
+.links a span{font-size:.88rem;color:var(--muted)}
+.refs{padding-left:0;list-style:none;font-size:.9rem;display:grid;gap:.7rem;max-width:80ch}
+.refs li{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+
+footer .wrap{padding-block:2.5rem;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+@media (max-width:820px){
+  .hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
+  .methods,.limits,.stats{grid-template-columns:minmax(0,1fr)}
+  .deploys,.barriers,.links{grid-template-columns:minmax(0,1fr)}
+  .funnel div:nth-child(2){margin-inline:6%}
+  .funnel div:nth-child(3){margin-inline:12%}
+  section{padding-block:2.5rem}
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">BUS 237 · Group website · Fall 2026</div>
+      <h1>Humanoid Robots: <span>A Briefing for Business Managers</span></h1>
+      <p class="lede">What humanoid robots are, where they work today, what they cost, and how managers should approach them over the next few years.</p>
+    </div>
+    <dl class="meta" aria-label="Group details">
+      <div><dt>Course</dt><dd>BUS 237</dd></div>
+      <div><dt>Tutorial</dt><dd><span class="fill">D1XX</span></dd></div>
+      <div><dt>Group</dt><dd><span class="fill">#</span></dd></div>
+      <div><dt>Members</dt><dd><span class="fill">Name 1, Name 2, Name 3, Name 4</span></dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#technology"><span class="n">1</span>Technology</a></li>
+      <li><a href="#relevance"><span class="n">2</span>Relevance</a></li>
+      <li><a href="#deployments"><span class="n">3</span>Products &amp; vendors</a></li>
+      <li><a href="#future"><span class="n">4</span>Future &amp; barriers</a></li>
+      <li><a href="#recommendations"><span class="n">5</span>Recommendations</a></li>
+      <li><a href="#resources">Further reading</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- 1 -->
+  <section id="technology">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">01</span><h2>The technology</h2></div>
+      <div class="two">
+        <div class="prose">
+          <p>Humanoid robots are general-purpose, bipedal machines modelled on the human form. They are designed to work in spaces built for people with minimal modification, using AI models to "perceive, sense, plan, and autonomously perform complex tasks" <span class="cite">(NVIDIA, 2026)</span>.</p>
+          <p>A humanoid is built from <strong>actuators</strong> that move the limbs and grip objects, <strong>cameras and sensors</strong> that act as eyes and senses, and <strong>processors</strong> that act as the brain, using AI to decide on a response and command the actuators. Metal and carbon-fibre <strong>frames</strong> protect the internals, and <strong>connectivity systems</strong> let all the parts work together <span class="cite">(Kelkar et al., 2026; onsemi, n.d.)</span>.</p>
+          <p>The <strong>battery</strong> is shown in orange in the diagram because it is the component that limits adoption most today (see section 2).</p>
+        </div>
+        <figure class="panel anatomy" style="margin:0">
+          <p class="label">Anatomy of a humanoid</p>
+          <svg viewBox="0 0 420 420" role="img" aria-label="Diagram of a humanoid robot labelling sensors in the head, processor in the chest, battery in the torso, actuators in the joints and hands, and a carbon-fibre frame.">
+            <!-- figure -->
+            <rect class="body-part" x="180" y="30" width="60" height="58" rx="14"/>
+            <rect x="192" y="52" width="36" height="10" rx="5" fill="var(--accent)"/>
+            <rect class="body-part" x="200" y="88" width="20" height="12"/>
+            <rect class="body-part" x="160" y="100" width="100" height="120" rx="12"/>
+            <rect class="battery" x="185" y="160" width="50" height="44" rx="5"/>
+            <rect x="203" y="155" width="14" height="6" rx="2" fill="var(--signal)"/>
+            <rect class="body-part" x="125" y="106" width="28" height="110" rx="12"/>
+            <rect class="body-part" x="267" y="106" width="28" height="110" rx="12"/>
+            <circle class="body-part" cx="139" cy="232" r="12"/>
+            <circle class="body-part" cx="281" cy="232" r="12"/>
+            <rect class="body-part" x="170" y="226" width="80" height="26" rx="8"/>
+            <rect class="body-part" x="172" y="258" width="32" height="120" rx="12"/>
+            <rect class="body-part" x="216" y="258" width="32" height="120" rx="12"/>
+            <rect class="body-part" x="164" y="380" width="44" height="16" rx="6"/>
+            <rect class="body-part" x="212" y="380" width="44" height="16" rx="6"/>
+            <circle cx="188" cy="318" r="7" fill="var(--accent)"/>
+            <circle cx="232" cy="318" r="7" fill="var(--accent)"/>
+            <rect x="196" y="116" width="28" height="22" rx="3" fill="var(--accent)"/>
+            <!-- leads left -->
+            <polyline class="lead" points="194,57 110,57 100,57"/><circle class="dot" cx="194" cy="57" r="3"/>
+            <text x="8" y="52">Cameras &amp;</text><text x="8" y="67">sensors</text>
+            <polyline class="lead" points="210,127 110,127"/><circle class="dot" cx="210" cy="127" r="3"/>
+            <text x="8" y="123">Processor</text><text class="sub" x="8" y="138">AI "brain"</text>
+            <polyline class="lead" points="139,232 110,232"/><circle class="dot" cx="139" cy="232" r="3"/>
+            <text x="8" y="228">Actuators</text><text class="sub" x="8" y="243">hands, grip</text>
+            <!-- leads right -->
+            <polyline class="lead" points="230,182 320,182"/><circle class="dot" cx="230" cy="182" r="3"/>
+            <text x="326" y="178" style="fill:var(--signal)">Battery</text><text class="sub" x="326" y="193">key limit</text>
+            <polyline class="lead" points="281,140 320,140"/><circle class="dot" cx="281" cy="140" r="3"/>
+            <text x="326" y="136">Frame</text><text class="sub" x="326" y="151">metal, carbon</text>
+            <polyline class="lead" points="232,318 320,318"/><circle class="dot" cx="232" cy="318" r="3"/>
+            <text x="326" y="314">Actuators</text><text class="sub" x="326" y="329">joints, legs</text>
+          </svg>
+        </figure>
+      </div>
+
+      <h3 style="margin-top:2.5rem">How they are trained</h3>
+      <p style="color:var(--muted)">Three main methods <span class="cite">(NVIDIA, 2026)</span>:</p>
+      <div class="methods">
+        <div class="method"><h3>Machine learning</h3><p>The robot decides what to do from past data combined with live sensor input.</p></div>
+        <div class="method"><h3>Imitation learning</h3><p>The robot copies demonstrations performed by humans.</p></div>
+        <div class="method"><h3>Reinforcement learning</h3><p>Correct actions are rewarded and errors are penalised until the behaviour is learned.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="relevance">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Relevance for business managers</h2></div>
+      <div class="prose">
+        <p>Their main appeal is <strong>flexibility</strong>. Robots can be introduced one task at a time without rebuilding a facility, take on repetitive or hazardous work, and generate useful operational data. In a pilot at a warehouse in Duisburg, Germany, a humanoid inspected the premises and flagged inefficiencies and safety risks <span class="cite">(Accenture, 2026)</span>.</p>
+      </div>
+
+      <div class="two" style="margin-top:1.5rem">
+        <div class="panel">
+          <p class="label">Average unit price, USD</p>
+          <div class="bars">
+            <div class="bar-row"><span class="k">2024</span><div class="track"><div class="bar" style="width:100%">$114,700</div></div></div>
+            <div class="bar-row"><span class="k">2030 est.</span><div class="track"><div class="bar" style="width:32.3%">$37,000</div></div></div>
+          </div>
+          <p class="chart-note">Forecast price drop of about 68% <span class="cite">(IDTechEx, 2026)</span>.</p>
+        </div>
+        <div class="panel">
+          <p class="label">Estimated payback period, months</p>
+          <div class="bars">
+            <div class="bar-row"><span class="k">High use</span><div class="track"><div class="bar" style="width:40%">6 mo</div></div></div>
+            <div class="bar-row"><span class="k">Medium use</span><div class="track"><div class="bar alt" style="width:100%">15 mo</div></div></div>
+          </div>
+          <p class="chart-note">Utilisation drives payback <span class="cite">(IDTechEx, 2026)</span>.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>&lt; $5/hr</b><span>projected operating cost by 2030</span></div>
+        <div class="stat"><b>~68%</b><span>forecast fall in average price, 2024–2030</span></div>
+        <div class="stat"><b>Conditional</b><span>a short payback does not guarantee profit; returns depend on the value of the work delivered</span></div>
+      </div>
+
+      <h3>Significant limitations remain</h3>
+      <div class="limits">
+        <div class="limit"><h3>Battery capacity</h3><p>The main obstacle. Deployments will stay at pilot scale until robots can complete a full shift <span class="cite">(McKinsey, n.d.)</span>.</p></div>
+        <div class="limit"><h3>Safety standards</h3><p>Existing standards cover robot arms, not walking machines. ISO 25785-1 is still in development <span class="cite">(McKinsey, n.d.)</span>.</p></div>
+        <div class="limit"><h3>Risk appetite</h3><p>Gartner advises that only organisations with a high appetite for risk pursue humanoids now. Managers must also weigh downtime, data and IP, and governance risks <span class="cite">(Gartner, 2026)</span>.</p></div>
+      </div>
+
+      <div class="callout">
+        <p><strong>Workforce.</strong> Rather than fearing replacement, employees can move into new roles in robot supervision, technical support and quality control <span class="cite">(Saeed et al., 2025)</span>. Humanoids suit specific, repeatable tasks but are not yet a substitute for people or for cheaper existing automation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="deployments">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Products, vendors and companies</h2></div>
+      <p>Humanoids are most viable today in <strong>warehouses and factories</strong>, where tasks are repetitive and buildings suit human use. Office applications remain unproven, and sport uses are mostly demonstrations and training support.</p>
+
+      <div class="deploys" style="margin-top:1.75rem">
+        <article class="deploy">
+          <header><h3>Digit · Agility Robotics</h3><span class="pill pilot">Pilot</span></header>
+          <p class="where">GXO Logistics · Georgia, USA · Warehousing</p>
+          <p>Deployed under the first Robots-as-a-Service (RaaS) agreement for humanoids, where the customer pays a subscription instead of buying the robot <span class="cite">(Agility Robotics, 2025)</span>.</p>
+          <div class="figs"><span><b>100,000+</b> totes moved</span><span><b>45</b> pilots at GXO</span></div>
+        </article>
+        <article class="deploy">
+          <header><h3>Figure 02 · Figure AI</h3><span class="pill pilot">10-month trial</span></header>
+          <p class="where">BMW · Spartanburg, USA · Automotive</p>
+          <p>Supported production of BMW X3 vehicles. BMW is now testing a second humanoid in Leipzig to supplement existing automation <span class="cite">(BMW Group, 2026; Sellers, 2026)</span>.</p>
+          <div class="figs"><span><b>30,000+</b> X3s supported</span><span><b>90,000+</b> components</span><span><b>~1,250</b> hours</span></div>
+        </article>
+        <article class="deploy">
+          <header><h3>Optimus · Tesla</h3><span class="pill prod">In production</span></header>
+          <p class="where">Fremont, USA · Automotive</p>
+          <p>Tesla began producing Optimus on a Fremont line in late 2026 and expects to sell it to other companies from around the end of 2027 <span class="cite">(Sellers, 2026)</span>.</p>
+          <div class="figs"><span>External sales from <b>~2027</b></span></div>
+        </article>
+        <article class="deploy">
+          <header><h3>Apollo · Apptronik + Jabil</h3><span class="pill plan">Scaling up</span></header>
+          <p class="where">Jabil manufacturing · Robots building robots</p>
+          <p>Intended for inspecting, sorting, kitting and line-side delivery. This would free employees for more creative work and may lower production costs <span class="cite">(Jabil Inc., 2025)</span>.</p>
+          <div class="figs"><span>Tasks: <b>inspect · sort · kit · deliver</b></span></div>
+        </article>
+      </div>
+
+      <div class="callout">
+        <p><strong>Reality check.</strong> In August 2026, GXO's chief executive acknowledged that after 45 pilots the company had no humanoids in production and no return on investment yet <span class="cite">(The Robot Report, n.d.)</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="future">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Future use and barriers to adoption</h2></div>
+
+      <div class="stats" style="margin-top:0">
+        <div class="stat"><b>$25B</b><span>projected market by the early 2030s <span class="cite">(IDTechEx, 2026)</span></span></div>
+        <div class="stat"><b>1B+</b><span>humanoids in use by 2050, Morgan Stanley estimate <span class="cite">(IEEE Spectrum, n.d.)</span></span></div>
+        <div class="stat"><b>Uncertain</b><span>long-term forecasts are optimistic but unproven</span></div>
+      </div>
+
+      <h3>Four principal barriers</h3>
+      <ol class="barriers">
+        <li><strong>Battery life and reliability</strong><span>Robots cannot yet run reliably for a full shift <span class="cite">(McKinsey, n.d.)</span>.</span></li>
+        <li><strong>Immature safety standards</strong><span>No mature standards for walking robots, creating regulatory ambiguity <span class="cite">(McKinsey, n.d.)</span>.</span></li>
+        <li><strong>Competing "polyfunctional" robots</strong><span>Non-humanoid robots that most companies will favour for throughput per dollar <span class="cite">(Gartner, 2026)</span>.</span></li>
+        <li><strong>Lack of proven value</strong><span>As GXO's experience shows, pilots have not yet produced a clear return.</span></li>
+      </ol>
+
+      <div class="two">
+        <div class="panel">
+          <p class="label">Gartner prediction, through 2028</p>
+          <div class="funnel" role="img" aria-label="Many companies experimenting, fewer than 100 beyond experimentation, fewer than 20 in live production">
+            <div><small>Companies experimenting with humanoids</small><b>Many</b></div>
+            <div><small>Beyond experimentation</small><b>&lt; 100</b></div>
+            <div><small>Live production</small><b>&lt; 20</b></div>
+          </div>
+          <p class="chart-note">Supply chain and manufacturing <span class="cite">(Gartner, 2026)</span>.</p>
+        </div>
+        <div class="prose">
+          <h3>Looking ahead</h3>
+          <p>Figure 03 with the Helix 02 AI system has shown it can load a dishwasher, unscrew bottle caps and dispense liquid precisely from syringes without human intervention <span class="cite">(Figure, 2026)</span>.</p>
+          <p>Robots may also work more closely alongside people, for example handing equipment to nurses or stocking shelves <span class="cite">(Kelkar et al., 2025)</span>, and could learn collectively by sharing data across fleets <span class="cite">(Figure, 2025)</span>. Governments will need to clarify accountability for harm caused by humanoids <span class="cite">(Kelkar et al., 2025)</span>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="recommendations">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Conclusion and recommendations</h2></div>
+      <p>Humanoid robots offer a flexible way to automate repetitive, physically demanding work in human-built environments, but most deployments remain at pilot stage. Managers should take a measured approach:</p>
+      <ul class="recs">
+        <li><span>Run <strong>small pilots</strong> on repetitive, low-dexterity tasks.</span></li>
+        <li><span>Favour <strong>RaaS contracts</strong> to limit capital exposure.</span></li>
+        <li><span>Ask vendors for <strong>verified operating hours</strong>, not production targets.</span></li>
+        <li><span>Treat the technology as a <strong>complement to the workforce</strong>, creating roles in robot supervision, technical support and quality control.</span></li>
+      </ul>
+      <p>Until costs fall further, batteries improve and safety standards mature, the sensible course is to follow pilot results closely before committing to large-scale investment.</p>
+    </div>
+  </section>
+
+  <!-- Extra -->
+  <section id="resources">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">+</span><h2>Further reading</h2></div>
+      <p>Sources we found most useful, for anyone who wants to go deeper than the report.</p>
+      <div class="links">
+        <a href="https://www.mckinsey.com/industries/industrials/our-insights/humanoid-robots-crossing-the-chasm-from-concept-to-commercial-reality" target="_blank" rel="noopener"><b>Crossing the chasm from concept to commercial reality</b><span>McKinsey · market outlook, batteries and safety</span></a>
+        <a href="https://www.gartner.com/en/newsroom/press-releases/2026-01-21-gartner-predicts-fewer-than-20-companies-will-scale-humanoid-robots-for-manufacturing-and-supply-chain-to-production-stage-by-2028" target="_blank" rel="noopener"><b>Fewer than 20 companies will scale humanoids by 2028</b><span>Gartner · adoption prediction</span></a>
+        <a href="https://spectrum.ieee.org/humanoid-robot-scaling" target="_blank" rel="noopener"><b>Reality is ruining the humanoid robot hype</b><span>IEEE Spectrum · critical perspective</span></a>
+        <a href="https://www.agilityrobotics.com/content/digit-moves-over-100k-totes" target="_blank" rel="noopener"><b>Digit moves over 100,000 totes</b><span>Agility Robotics · GXO deployment</span></a>
+        <a href="https://www.figure.ai/news/helix-02" target="_blank" rel="noopener"><b>Introducing Helix 02: Full-body autonomy</b><span>Figure · latest capabilities, with demo videos</span></a>
+        <a href="https://www.mckinsey.com/industries/industrials/our-insights/will-embodied-ai-create-robotic-coworkers" target="_blank" rel="noopener"><b>Will embodied AI create robotic coworkers?</b><span>McKinsey · workforce impact</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num">§</span><h2>References</h2></div>
+      <ul class="refs">
+        <li>Accenture. (2026, April 22). <i>Accenture, Vodafone Procure &amp; Connect and SAP pilot humanoid robotics in warehouse operations</i> [Press release]. <a href="https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations" target="_blank" rel="noopener">https://newsroom.accenture.com/news/2026/accenture-vodafone-procure-connect-and-sap-pilot-humanoid-robotics-in-warehouse-operations</a></li>
+        <li>Agility Robotics. (2025, November 20). <i>Digit moves over 100,000 totes in commercial deployment</i>. <a href="https://www.agilityrobotics.com/content/digit-moves-over-100k-totes" target="_blank" rel="noopener">https://www.agilityrobotics.com/content/digit-moves-over-100k-totes</a></li>
+        <li>BMW Group. (2026, February 27). <i>BMW Group to deploy humanoid robots in production in Germany for the first time</i> [Press release]. <a href="https://newsroom.bmwgroup.com/global/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-timeN" target="_blank" rel="noopener">https://newsroom.bmwgroup.com/global/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-timeN</a></li>
+        <li>Figure. (2025, October 9). <i>Introducing Figure 03</i>. <a href="https://www.figure.ai/news/introducing-figure-03" target="_blank" rel="noopener">https://www.figure.ai/news/introducing-figure-03</a></li>
+        <li>Figure. (2026, January 27). <i>Introducing Helix 02: Full-body autonomy</i>. <a href="https://www.figure.ai/news/helix-02" target="_blank" rel="noopener">https://www.figure.ai/news/helix-02</a></li>
+        <li>Figure AI Inc. (2024, August 6). <i>Figure unveils Figure 02, its second-generation humanoid, setting new standards in AI and robotics</i> [Press release]. PR Newswire. <a href="https://www.prnewswire.com/news-releases/figure-unveils-figure-02-its-second-generation-humanoid-setting-new-standards-in-ai-and-robotics-302214889.html" target="_blank" rel="noopener">https://www.prnewswire.com/news-releases/figure-unveils-figure-02-its-second-generation-humanoid-setting-new-standards-in-ai-and-robotics-302214889.html</a></li>
+        <li>Gartner. (2026, January 21). <i>Gartner predicts fewer than 20 companies will scale humanoid robots for manufacturing and supply chain to production stage by 2028</i>. <a href="https://www.gartner.com/en/newsroom/press-releases/2026-01-21-gartner-predicts-fewer-than-20-companies-will-scale-humanoid-robots-for-manufacturing-and-supply-chain-to-production-stage-by-2028" target="_blank" rel="noopener">https://www.gartner.com/en/newsroom/press-releases/2026-01-21-gartner-predicts-fewer-than-20-companies-will-scale-humanoid-robots-for-manufacturing-and-supply-chain-to-production-stage-by-2028</a></li>
+        <li>IDTechEx. (2026, May 12). <i>Humanoid robots show ROI, but success depends on effective output</i>. <a href="https://roboticsresear.ch/articles/34724/humanoid-robots-show-roi-but-success-depends-on-effective-output" target="_blank" rel="noopener">https://roboticsresear.ch/articles/34724/humanoid-robots-show-roi-but-success-depends-on-effective-output</a></li>
+        <li>IEEE Spectrum. (n.d.). <i>Reality is ruining the humanoid robot hype</i>. Retrieved November 28, 2026, from <a href="https://spectrum.ieee.org/humanoid-robot-scaling" target="_blank" rel="noopener">https://spectrum.ieee.org/humanoid-robot-scaling</a></li>
+        <li>Jabil Inc. (2025, February 25). <i>Apptronik and Jabil collaborate to scale production of Apollo humanoid robots and deploy in manufacturing operations</i> [Press release]. <a href="https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx" target="_blank" rel="noopener">https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx</a></li>
+        <li>Kelkar, A., Jansen, C., Chu, F., Patel, M., Chui, M., &amp; Robertson, M. (2025, October 15). <i>Humanoid robots: Crossing the chasm from concept to commercial reality</i>. McKinsey &amp; Company. <a href="https://www.mckinsey.com/industries/industrials/our-insights/humanoid-robots-crossing-the-chasm-from-concept-to-commercial-reality" target="_blank" rel="noopener">https://www.mckinsey.com/industries/industrials/our-insights/humanoid-robots-crossing-the-chasm-from-concept-to-commercial-reality</a></li>
+        <li>Kelkar, A., Jansen, C., Sparre, E., Patel, M., &amp; Robertson, M. (2026, April 17). <i>Turning humanoid supply chain constraints into billion-dollar wins</i>. McKinsey &amp; Company. <a href="https://www.mckinsey.com/industries/industrials/our-insights/turning-humanoid-supply-chain-constraints-into-billion-dollar-wins" target="_blank" rel="noopener">https://www.mckinsey.com/industries/industrials/our-insights/turning-humanoid-supply-chain-constraints-into-billion-dollar-wins</a></li>
+        <li>McKinsey &amp; Company. (n.d.). <i>Humanoid robots: Crossing the chasm from concept to commercial reality</i>. Retrieved November 28, 2026, from <a href="https://www.mckinsey.com/industries/industrials/our-insights/humanoid-robots-crossing-the-chasm-from-concept-to-commercial-reality" target="_blank" rel="noopener">https://www.mckinsey.com/industries/industrials/our-insights/humanoid-robots-crossing-the-chasm-from-concept-to-commercial-reality</a></li>
+        <li>NVIDIA. (2026). <i>What is a humanoid robot?</i> <a href="https://www.nvidia.com/en-us/glossary/humanoid-robot/" target="_blank" rel="noopener">https://www.nvidia.com/en-us/glossary/humanoid-robot/</a></li>
+        <li>onsemi. (n.d.). <i>Humanoid robotics</i>. <a href="https://www.onsemi.com/solutions/industrial/industrial-automation/humanoid-robotics" target="_blank" rel="noopener">https://www.onsemi.com/solutions/industrial/industrial-automation/humanoid-robotics</a></li>
+        <li>Saeed, A., Kelkar, A., Jansen, C., Tilley, J., Patel, M., &amp; Chui, M. (2025, June 30). <i>Will embodied AI create robotic coworkers?</i> McKinsey &amp; Company. <a href="https://www.mckinsey.com/industries/industrials/our-insights/will-embodied-ai-create-robotic-coworkers" target="_blank" rel="noopener">https://www.mckinsey.com/industries/industrials/our-insights/will-embodied-ai-create-robotic-coworkers</a></li>
+        <li>Sellers, M. (2026, October 26). Humanoid robots are starting real jobs. How soon will they replace real staff? <i>HCA Magazine</i>. <a href="https://www.hcamag.com/us/specialization/change-management/humanoid-robots-are-starting-real-jobs-how-soon-will-they-replace-real-staff/594971" target="_blank" rel="noopener">https://www.hcamag.com/us/specialization/change-management/humanoid-robots-are-starting-real-jobs-how-soon-will-they-replace-real-staff/594971</a></li>
+        <li>The Robot Report. (n.d.). <i>Agility and GXO Logistics plan expanded deployment of Digit humanoid</i>. Retrieved November 28, 2026, from <a href="https://www.therobotreport.com/agility-gxo-logistics-plan-expanded-deployment-digit-humanoid/" target="_blank" rel="noopener">https://www.therobotreport.com/agility-gxo-logistics-plan-expanded-deployment-digit-humanoid/</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BUS 237 · Tutorial <span class="fill">D1XX</span> · Group <span class="fill">#</span> · Humanoid Robots</span>
+    <span>Prepared for educational purposes, Fall 2026.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var i=secs.indexOf(e.target);
+        links.forEach(function(l,j){l.classList.toggle('on',i===j);});
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(function(s){if(s)io.observe(s);});
+})();
+</script>
+
+</body></html>
